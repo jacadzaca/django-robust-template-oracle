@@ -138,13 +138,30 @@ USE_TZ = True
 # Database
 # https://docs.djangoproject.com/en/{{ docs_version }}/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        'TIME_ZONE': TIME_ZONE,
-    },
-}
+ORACLE_HOST = os.environ.get('ORACLE_HOST', '')
+ORACLE_USER = os.environ.get('ORACLE_USER', '')
+ORACLE_PASSWORD = os.environ.get('ORACLE_PASSWORD', '')
+ORACLE_PORT = int(os.environ.get('ORACLE_PORT', 1521))
+ORACLE_SERVICE_NAME = os.environ.get('ORACLE_SERVICE_NAME', '')
+
+CAN_USE_ORACLE_AS_DATABASE = ORACLE_HOST and ORACLE_USER and ORACLE_PASSWORD and ORACLE_SERVICE_NAME
+if CAN_USE_ORACLE_AS_DATABASE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.oracle',
+            'NAME': f'{ORACLE_HOST}:{ORACLE_PORT}/{ORACLE_SERVICE_NAME}',
+            'USER': ORACLE_USER,
+            'PASSWORD': ORACLE_PASSWORD,   
+        },
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+            'TIME_ZONE': TIME_ZONE,
+        },
+    }
 
 # Email
 try:

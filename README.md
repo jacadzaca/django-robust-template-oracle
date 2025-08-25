@@ -95,6 +95,11 @@ django-admin startproject --template "https://github.com/jacadzaca/django-robust
 | DJANGO_LOCALE           | specifying the applications language                                             | default value is used                                       | `en-us`                                                          |
 | USE_THOUSAND_SEPARATOR  | specifying whether to use a thousand separator                                   | default value is used                                       | `True`                                                           |
 | STATIC_ROOT             | specifying the folder with static files when DEBUG is False                      | default value is used                                       | `/var/www/{{ project_name }}/static`                             |
+| ORACLE_HOST             | specifying the host of a Oracle database to connect to                           | application connects uses SQLite instead                    | ``                                                               |
+| ORACLE_SERVICE_NAME     | specifying the service name of a Oracle database to connect to                   | application connects uses SQLite instead                    | ``                                                               |
+| ORACLE_USER             | specifying the user of a Oracle database to connect to                           | application connects uses SQLite instead                    | ``                                                               |
+| ORACLE_PASSWORD         | specifying the password of a Oracle database to connect to                       | application connects uses SQLite instead                    | ``                                                               |
+| ORACLE_PORT             | specifying the port of a Oracle database to connect to                           | default value is used                                       | `1521`                                                           |
 
 # List of custom django system checks
  - `django_robust_template.J001` - emits an error if a first-party model dose not specify `verbose_name`. This is so the field's
